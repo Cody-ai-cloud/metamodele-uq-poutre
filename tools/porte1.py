@@ -44,13 +44,18 @@ ligne(OK if fig.exists() else KO, "figure de convergence pour le rapport",
       f"{fig.relative_to(RACINE)}" if fig.exists() else "absente")
 
 try:
-    from verification import etude_convergence, controle_limite_basse, racine_console, racine_appui_libre
+    from verification import (etude_convergence, controle_limite_basse, racine_console,
+                              racine_appui_libre, controle_croise_des_references)
     conv = etude_convergence()
-    e20 = [l for l in conv["lignes"] if l["ne"] == 20][0]["ecart_relatif"]
+    e20 = [l for l in conv["lignes"] if l["n_e"] == 20][0]["ecart_relatif"]
     lb = controle_limite_basse()
     ligne(OK, "ecarts mesures, a annoncer dans le rapport",
           f"analytique a ne=20 : {e20:.2e} relatif · corps rigide f1/f2 : {lb['rapport']:.2e} · "
           f"mode elastique : {lb['ecart_relatif_f2']:.2e}")
+    cc = controle_croise_des_references()
+    pire = max(v["ecart_relatif"] for v in cc.values())
+    ligne(OK if pire < 1e-12 else KO, "controle croise : references de beam_fem contre brentq",
+          f"ecart relatif maximal {pire:.1e} — l'oracle ne partage aucune ligne avec le calcul")
     ligne(OK, "constantes recalculees et non recopiees",
           f"beta1L console = {racine_console():.10f} · appui-libre = {racine_appui_libre():.10f}")
 except Exception as e:
@@ -67,9 +72,8 @@ if not npz.exists():
     print("            generation en cours...")
     t0 = time.time()
     from doe import construire, evaluer, sauver
-    from beam_fem import f1
     jeux, m = construire()
-    res_ = evaluer(jeux, f1)
+    res_ = evaluer(jeux)
     sauver(res_, m, dossier=str(RACINE / "data"))
     print(f"            genere en {time.time()-t0:.1f} s")
 if npz.exists():
@@ -83,6 +87,12 @@ if npz.exists():
           "la distance d est stockee point par point")
 else:
     ligne(KO, "data/doe.npz", "absent")
+if meta.exists():
+    import json as _j
+    _m = _j.load(open(meta, encoding="utf-8"))
+    ligne(OK if _m.get("mode") == "rejet" else KO, "schema de generation",
+          f'mode = {_m.get("mode")!r}' + ("" if _m.get("mode") == "rejet"
+          else "  <-- jeu perime : la projection deplace d pour 1 point sur 8"))
 ligne(OK if meta.exists() else KO, "metadonnees (graine, taille, coquille, taux de rejet)",
       str(meta.relative_to(RACINE)) if meta.exists() else "absentes")
 

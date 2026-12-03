@@ -144,10 +144,18 @@ def test_reproductibilite_bit_a_bit():
 
 
 def test_pas_de_hash_dans_le_module():
-    """Garde-fou de relecture : aucun appel a hash() dans doe.py."""
-    import inspect, re
-    src = inspect.getsource(doe)
-    assert not re.search(r"\bhash\s*\(", src), "une graine derivee de hash() s'est reintroduite"
+    """Garde-fou de relecture : aucun APPEL a hash() dans doe.py.
+
+    Analyse de l'arbre syntaxique et non du texte : une recherche textuelle
+    mordrait sur le mot hash() ecrit dans un commentaire ou une docstring, ce
+    qui est exactement ce qui est arrive la premiere fois.
+    """
+    import ast, inspect
+    arbre = ast.parse(inspect.getsource(doe))
+    appels = [n for n in ast.walk(arbre)
+              if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+              and n.func.id == "hash"]
+    assert not appels, f"appel a hash() ligne(s) {[n.lineno for n in appels]}"
 
 
 # -------------------------------------------------- la normalisation
