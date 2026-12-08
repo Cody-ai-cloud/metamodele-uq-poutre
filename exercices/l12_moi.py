@@ -22,7 +22,12 @@ def couche(X, W, b):
          b a la forme (n_sortie,), c'est-a-dire (W.shape[0],) ;
       2. renvoyer la forme en paquet de N4 : Z = X W^T + b (le biais recopie sur chaque ligne).
     """
-    raise NotImplementedError("couche : a ecrire")
+    assert len(X.shape) == 2, " X n'est pas de dimension 2"
+    assert X.shape[1] == W.shape[1], "Les dimensions (entrée x sorties) de X et W ne sont pas compatibles"
+    assert b.shape == (W.shape[0],), " Le biais n'est pas de la forme (n_sortie, ) ou n_sortie = W.shape[0]"
+
+    return X @ W.T + b
+    #raise NotImplementedError("couche : a ecrire")
 
 
 def aller(X, couches, activation=np.tanh):
@@ -34,7 +39,19 @@ def aller(X, couches, activation=np.tanh):
     Renvoyer A, de forme (n, 2) pour le reseau de M2.
     Indice : enumerate(couches) donne le numero k de la couche.
     """
-    raise NotImplementedError("aller : a ecrire")
+    A = np.asarray(X, dtype=float)
+    for k, (W, b)in enumerate(couches):
+      Z = couche(A, W, b)
+      if int(k) != len(couches)-1 :
+        A = activation(Z)
+      else:
+        A =Z
+
+    return A #(n, 2)
+
+
+
+    #raise NotImplementedError("aller : a ecrire")
 
 
 def creer_membre(graine, archi=(4, 64, 64, 2)):
@@ -47,4 +64,14 @@ def creer_membre(graine, archi=(4, 64, 64, 2)):
       3. renvoyer nn.Sequential(*modules).to(torch.float64).
     Indice : zip(archi[:-1], archi[1:]) donne les couples (4, 64), (64, 64), (64, 2).
     """
-    raise NotImplementedError("creer_membre : a ecrire")
+    assert isinstance(graine, int), " La graine n'est pas un entier"
+    torch.manual_seed(graine)
+    couples = list(zip(archi[:-1], archi[1:]))
+    model = nn.Sequential(
+       nn.Linear(couples[0][0], couples[0][1]),
+       nn.Tanh(),
+       nn.Linear(couples[1][0], couples[1][1]),
+       nn.Tanh(),
+       nn.Linear(couples[2][0], couples[2][1])
+    )
+    return model.to(torch.float64)
