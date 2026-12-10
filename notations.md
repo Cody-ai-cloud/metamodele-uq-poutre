@@ -92,7 +92,19 @@
 | $N_{\mathrm{M}}$ | nombre de membres de l'ensemble M2 (« NM » ; la spec écrit $M$) | entier, 5 | L12, sert en L15 |
 | $\mathbf{1}_{N}$ | vecteur de $N$ uns | $\mathbb{R}^{N}$ | L12 |
 
-L'activation n'a pas de lettre : on écrit $\tanh(Z^{[k]})$ ($a$ est l'indice d'hyperparamètre). Dans le code : `W`, `b`, `Z`, `NM`, comme dans les formules.
+La sortie de l'activation s'écrit $\mathbf{u}^{[k]}=\tanh(Z^{[k]})$ depuis L13 ($a$, la lettre de CS229 §7.3, est l'indice d'hyperparamètre). Dans le code : `W`, `b`, `Z`, `NM`, comme dans les formules.
+
+### La rétropropagation (L13) — décisions du 10 décembre
+
+| Symbole | Objet | Dimension | Depuis |
+|---|---|---|---|
+| $J$ | perte : un seul nombre qui mesure l'écart sur tout le paquet (lettre de CS229) | scalaire | L13 |
+| $\mathrm{Cible}$, $\mathrm{Cible}^{(i)}$ | cibles d'une perte de test, écrites en entier comme $\mathrm{Weights}$ ; celles du point $i$ | $N\times 2$ ; $\mathbb{R}^{2}$ | L13 |
+| $g_{j}$ | composante $j$ du gradient $\mathbf{g}=\nabla_{\mathrm{Weights}}J$ ($j$ garde son sens « indice de composante ») | scalaire | L13 |
+| $\operatorname{erreur}$ | erreur relative d'un contrôle par différences finies, $\lVert\mathbf{g}^{\mathrm{an}}-\mathbf{g}^{\mathrm{DF}}\rVert/\max(\lVert\mathbf{g}^{\mathrm{an}}\rVert,\lVert\mathbf{g}^{\mathrm{DF}}\rVert)$ (écriture du lot L10) | scalaire | L10, L13 |
+| $\mathbf{u}^{[k]}$ | entrée du niveau $k+1$, ce qui entre dans la couche $k+1$ : $\mathbf{u}^{[0]}=\mathbf{u}$ (pour un paquet, $X$) ; $\mathbf{u}^{[k]}=\tanh(Z^{[k]})$ pour une couche cachée. Lettre de CS229 §7.4.2 ; vecteur pour un point, matrice pour un paquet, comme $Z$ ($U$ majuscule reste interdit) | $\mathbb{R}^{q}$ ou $N\times q$ | L13 |
+
+Dans le code : `J`, `Cible`, `j`, `u_in`, `u_sortie`, `du`, comme dans les formules. Essai de notation du cours L13 : une flèche au-dessus d'un vecteur, deux flèches au-dessus d'une matrice.
 
 ### Conventions d'écriture
 
@@ -143,6 +155,8 @@ L'activation n'a pas de lettre : on écrit $\tanh(Z^{[k]})$ ($a$ est l'indice d'
 - $\alpha_{\mathrm{ls}}$ et $\mathbf{d}^{[\tau]}$ (L11) : les renommer pour libérer $\alpha$ et $d$ ?
 - Le $\beta$ du plancher de précision (L11) : le renommer ?
 
+- Les flèches sur vecteurs et matrices (essai du cours L13) : à garder pour les lots suivants ?
+
 Tant que ces choix ne sont pas tranchés, ces lettres ne sont pas employées dans un cours nouveau.
 
 ## 4. Journal des décisions
@@ -161,3 +175,5 @@ Tant que ces choix ne sont pas tranchés, ces lettres ne sont pas employées dan
 | 6 déc. 2026 | L12 | Le biais proposé $\boldsymbol{\nu}$ est abandonné. | $\nu$ et $\zeta$ restent libres, aucun sens dans le projet. |
 | 8 déc. 2026 | L12 | Biais : $b$ minuscule, sans gras, comme CS229 ; le $B$ majuscule du 6 déc. est abandonné. | $b$ quitte la largeur de section (L4), qui prendra une autre lettre si elle revient ; $B$ reste la courbure devinée de L11. |
 | 8 déc. 2026 | L12 | Numéro de couche entre crochets, $W^{[1]}$, comme CS229 ; les chevrons du 6 déc. sont abandonnés. | Les crochets quittent l'itération $[\tau]$ de L11, qui changera d'écriture quand elle reviendra (L14). |
+| 10 déc. 2026 | L13 | Cibles : $\mathrm{Cible}$ ; indice d'un paramètre : $j$ ; erreur relative : $\operatorname{erreur}$ ; perte : $J$. | La première version du cours L13 écrivait $T$, $c$ et $\varepsilon_{\mathrm{rel}}$ : contraire aux règles 1 et 4 ($T$ et $c$ en section 2, $\varepsilon$ = jitter). Corrigé dans la page et dans le code (`src/backprop_numpy.py`, `tests/test_backprop.py`, `tools/l13_chiffres.py`, `tools/mutation_l13.py`). |
+| 11 déc. 2026 | L13 | Entrée de niveau : $\mathbf{u}^{[k]}$ (comme CS229 §7.4.2), au lieu du $X^{[k]}$ proposé ; numéro de couche entre crochets, confirmé. | « L'activation n'a pas de lettre » est remplacé ; $\mathbf{u}^{[0]}=\mathbf{u}$. Page L13 et code (`u_in`, `u_sortie`, `du`) mis à jour. |
