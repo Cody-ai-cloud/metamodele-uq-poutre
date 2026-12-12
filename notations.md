@@ -104,7 +104,7 @@ La sortie de l'activation s'écrit $\mathbf{u}^{[k]}=\tanh(Z^{[k]})$ depuis L13 
 | $\operatorname{erreur}$ | erreur relative d'un contrôle par différences finies, $\lVert\mathbf{g}^{\mathrm{an}}-\mathbf{g}^{\mathrm{DF}}\rVert/\max(\lVert\mathbf{g}^{\mathrm{an}}\rVert,\lVert\mathbf{g}^{\mathrm{DF}}\rVert)$ (écriture du lot L10) | scalaire | L10, L13 |
 | $\mathbf{u}^{[k]}$ | entrée du niveau $k+1$, ce qui entre dans la couche $k+1$ : $\mathbf{u}^{[0]}=\mathbf{u}$ (pour un paquet, $X$) ; $\mathbf{u}^{[k]}=\tanh(Z^{[k]})$ pour une couche cachée. Lettre de CS229 §7.4.2 ; vecteur pour un point, matrice pour un paquet, comme $Z$ ($U$ majuscule reste interdit) | $\mathbb{R}^{q}$ ou $N\times q$ | L13 |
 
-Dans le code : `J`, `Cible`, `j`, `u_in`, `u_sortie`, `du`, comme dans les formules. Essai de notation du cours L13 : une flèche au-dessus d'un vecteur, deux flèches au-dessus d'une matrice.
+Dans le code : `J`, `Cible`, `j`, `u_in`, `u_sortie`, `du`, comme dans les formules. Essai du cours L13 : une flèche au-dessus d'un vecteur, deux flèches au-dessus d'une matrice. Les deux flèches sont abandonnées à partir de L14 (11 déc.).
 
 ### Conventions d'écriture
 
@@ -155,7 +155,7 @@ Dans le code : `J`, `Cible`, `j`, `u_in`, `u_sortie`, `du`, comme dans les formu
 - $\alpha_{\mathrm{ls}}$ et $\mathbf{d}^{[\tau]}$ (L11) : les renommer pour libérer $\alpha$ et $d$ ?
 - Le $\beta$ du plancher de précision (L11) : le renommer ?
 
-- Les flèches sur vecteurs et matrices (essai du cours L13) : à garder pour les lots suivants ?
+- La flèche simple sur les vecteurs (essai du cours L13) : à garder à partir de L14, ou retour au gras $\mathbf{u}$ ?
 
 Tant que ces choix ne sont pas tranchés, ces lettres ne sont pas employées dans un cours nouveau.
 
@@ -177,3 +177,4 @@ Tant que ces choix ne sont pas tranchés, ces lettres ne sont pas employées dan
 | 8 déc. 2026 | L12 | Numéro de couche entre crochets, $W^{[1]}$, comme CS229 ; les chevrons du 6 déc. sont abandonnés. | Les crochets quittent l'itération $[\tau]$ de L11, qui changera d'écriture quand elle reviendra (L14). |
 | 10 déc. 2026 | L13 | Cibles : $\mathrm{Cible}$ ; indice d'un paramètre : $j$ ; erreur relative : $\operatorname{erreur}$ ; perte : $J$. | La première version du cours L13 écrivait $T$, $c$ et $\varepsilon_{\mathrm{rel}}$ : contraire aux règles 1 et 4 ($T$ et $c$ en section 2, $\varepsilon$ = jitter). Corrigé dans la page et dans le code (`src/backprop_numpy.py`, `tests/test_backprop.py`, `tools/l13_chiffres.py`, `tools/mutation_l13.py`). |
 | 11 déc. 2026 | L13 | Entrée de niveau : $\mathbf{u}^{[k]}$ (comme CS229 §7.4.2), au lieu du $X^{[k]}$ proposé ; numéro de couche entre crochets, confirmé. | « L'activation n'a pas de lettre » est remplacé ; $\mathbf{u}^{[0]}=\mathbf{u}$. Page L13 et code (`u_in`, `u_sortie`, `du`) mis à jour. |
+| 11 déc. 2026 | L13 | Les deux flèches au-dessus d'une matrice sont abandonnées pour les séances suivantes. | Matrices écrites sans marque, comme avant L13 ($W^{[k]}$, $Z^{[k]}$, $X$) ; la page et le notebook L13 restent tels quels. |
