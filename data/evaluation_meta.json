@@ -1,0 +1,493 @@
+{
+ "reglages_m2": {
+  "lr": 0.001,
+  "taille": 32,
+  "n_epoques": 3000,
+  "patience": 200
+ },
+ "NM": 5,
+ "part_validation_m2": 0.2,
+ "jeux": {
+  "train_N400_g2": {
+   "jeu": "train_N400_g2",
+   "lambda_m0": 0.03162277660168379,
+   "sigma_m0": 0.7287319825376529,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 1229,
+     "n_epoques": 1430,
+     "val_meilleure": -4.769800917890857
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 738,
+     "n_epoques": 939,
+     "val_meilleure": -4.694504019605169
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 1374,
+     "n_epoques": 1575,
+     "val_meilleure": -4.850586278780424
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 1018,
+     "n_epoques": 1219,
+     "val_meilleure": -4.871149948563271
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 1046,
+     "n_epoques": 1247,
+     "val_meilleure": -4.695859583875115
+    }
+   ],
+   "y_bar_m2": 9.234237828236108,
+   "sigma_y_m2": 5.384179269983283,
+   "duree_s": 57.56899833679199
+  },
+  "train_N400_g1": {
+   "jeu": "train_N400_g1",
+   "lambda_m0": 0.5623413251903491,
+   "sigma_m0": 0.8472899494834252,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 780,
+     "n_epoques": 981,
+     "val_meilleure": -4.662406974338332
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 847,
+     "n_epoques": 1048,
+     "val_meilleure": -4.636119806169329
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 1872,
+     "n_epoques": 2073,
+     "val_meilleure": -4.825453049190282
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 859,
+     "n_epoques": 1060,
+     "val_meilleure": -4.662482448849311
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 1074,
+     "n_epoques": 1275,
+     "val_meilleure": -4.696744615095519
+    }
+   ],
+   "y_bar_m2": 8.975339711702647,
+   "sigma_y_m2": 5.481888584864818,
+   "duree_s": 58.396661043167114
+  },
+  "train_N400_g0": {
+   "jeu": "train_N400_g0",
+   "lambda_m0": 0.1778279410038923,
+   "sigma_m0": 0.7425939777087933,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 1275,
+     "n_epoques": 1476,
+     "val_meilleure": -4.82304539121412
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 1210,
+     "n_epoques": 1411,
+     "val_meilleure": -4.651896082899299
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 1516,
+     "n_epoques": 1717,
+     "val_meilleure": -4.7413629092002
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 1292,
+     "n_epoques": 1493,
+     "val_meilleure": -4.934365586140887
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 1221,
+     "n_epoques": 1422,
+     "val_meilleure": -4.439764037372948
+    }
+   ],
+   "y_bar_m2": 9.05891434513882,
+   "sigma_y_m2": 5.693382684741636,
+   "duree_s": 65.32365536689758
+  },
+  "train_N200_g2": {
+   "jeu": "train_N200_g2",
+   "lambda_m0": 0.31622776601683794,
+   "sigma_m0": 0.8044816056267666,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 1022,
+     "n_epoques": 1223,
+     "val_meilleure": -4.318942423545244
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 1511,
+     "n_epoques": 1712,
+     "val_meilleure": -4.266939737381521
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 1397,
+     "n_epoques": 1598,
+     "val_meilleure": -4.307524082761103
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 441,
+     "n_epoques": 642,
+     "val_meilleure": -3.8672656943293306
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 598,
+     "n_epoques": 799,
+     "val_meilleure": -3.767510096051906
+    }
+   ],
+   "y_bar_m2": 9.411312588803034,
+   "sigma_y_m2": 5.5525222544045665,
+   "duree_s": 27.582875728607178
+  },
+  "train_N200_g1": {
+   "jeu": "train_N200_g1",
+   "lambda_m0": 0.31622776601683794,
+   "sigma_m0": 0.8470992872957424,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 781,
+     "n_epoques": 982,
+     "val_meilleure": -3.44328016319423
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 1504,
+     "n_epoques": 1705,
+     "val_meilleure": -3.9164290270204125
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 1163,
+     "n_epoques": 1364,
+     "val_meilleure": -3.8022866038544136
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 553,
+     "n_epoques": 754,
+     "val_meilleure": -3.59481258977715
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 1068,
+     "n_epoques": 1269,
+     "val_meilleure": -3.681467387155505
+    }
+   ],
+   "y_bar_m2": 8.82024899707977,
+   "sigma_y_m2": 5.086052659531153,
+   "duree_s": 26.77649688720703
+  },
+  "train_N200_g0": {
+   "jeu": "train_N200_g0",
+   "lambda_m0": 0.056234132519034905,
+   "sigma_m0": 0.8916870635126257,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 1700,
+     "n_epoques": 1901,
+     "val_meilleure": -4.336317930862644
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 866,
+     "n_epoques": 1067,
+     "val_meilleure": -4.000698556303194
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 726,
+     "n_epoques": 927,
+     "val_meilleure": -4.142408051406051
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 1356,
+     "n_epoques": 1557,
+     "val_meilleure": -4.212481775123823
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 990,
+     "n_epoques": 1191,
+     "val_meilleure": -4.108062623533289
+    }
+   ],
+   "y_bar_m2": 9.01454689678665,
+   "sigma_y_m2": 5.521241701555158,
+   "duree_s": 29.91938042640686
+  },
+  "train_N100_g2": {
+   "jeu": "train_N100_g2",
+   "lambda_m0": 0.31622776601683794,
+   "sigma_m0": 0.9509475080494428,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 672,
+     "n_epoques": 873,
+     "val_meilleure": -2.9295345027839352
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 313,
+     "n_epoques": 514,
+     "val_meilleure": -3.059504985871766
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 316,
+     "n_epoques": 517,
+     "val_meilleure": -2.6402297432024406
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 327,
+     "n_epoques": 528,
+     "val_meilleure": -2.9599040967264907
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 255,
+     "n_epoques": 456,
+     "val_meilleure": -2.968374470201123
+    }
+   ],
+   "y_bar_m2": 9.353611212838896,
+   "sigma_y_m2": 5.813457335757157,
+   "duree_s": 7.939302206039429
+  },
+  "train_N100_g1": {
+   "jeu": "train_N100_g1",
+   "lambda_m0": 0.5623413251903491,
+   "sigma_m0": 1.1242173785622205,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 862,
+     "n_epoques": 1063,
+     "val_meilleure": -2.8284217019318594
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 782,
+     "n_epoques": 983,
+     "val_meilleure": -2.4079016214067885
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 890,
+     "n_epoques": 1091,
+     "val_meilleure": -2.794008254828353
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 761,
+     "n_epoques": 962,
+     "val_meilleure": -2.742047655795299
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 661,
+     "n_epoques": 862,
+     "val_meilleure": -2.5140977765800256
+    }
+   ],
+   "y_bar_m2": 8.997758002291828,
+   "sigma_y_m2": 5.769029206736925,
+   "duree_s": 13.368077754974365
+  },
+  "train_N100_g0": {
+   "jeu": "train_N100_g0",
+   "lambda_m0": 0.5623413251903491,
+   "sigma_m0": 1.4746240655385945,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 863,
+     "n_epoques": 1064,
+     "val_meilleure": -3.536439108899709
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 525,
+     "n_epoques": 726,
+     "val_meilleure": -3.512461196197208
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 356,
+     "n_epoques": 557,
+     "val_meilleure": -3.6560970908479957
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 1259,
+     "n_epoques": 1460,
+     "val_meilleure": -3.723001500110952
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 944,
+     "n_epoques": 1145,
+     "val_meilleure": -3.5785625326079646
+    }
+   ],
+   "y_bar_m2": 9.587504103957263,
+   "sigma_y_m2": 5.439664071043864,
+   "duree_s": 13.897054195404053
+  },
+  "train_N50_g2": {
+   "jeu": "train_N50_g2",
+   "lambda_m0": 0.03162277660168379,
+   "sigma_m0": 1.5734382343971682,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 938,
+     "n_epoques": 1139,
+     "val_meilleure": -2.041149364618121
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 418,
+     "n_epoques": 619,
+     "val_meilleure": -1.6002091412408475
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 563,
+     "n_epoques": 764,
+     "val_meilleure": -1.7619581376648388
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 450,
+     "n_epoques": 651,
+     "val_meilleure": -1.875701065730155
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 581,
+     "n_epoques": 782,
+     "val_meilleure": -1.743169853210468
+    }
+   ],
+   "y_bar_m2": 8.690865344902992,
+   "sigma_y_m2": 5.097049551939783,
+   "duree_s": 7.751311540603638
+  },
+  "train_N50_g1": {
+   "jeu": "train_N50_g1",
+   "lambda_m0": 0.056234132519034905,
+   "sigma_m0": 1.3254782542578452,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 374,
+     "n_epoques": 575,
+     "val_meilleure": -2.220964492450951
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 204,
+     "n_epoques": 405,
+     "val_meilleure": -2.1349562944748266
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 377,
+     "n_epoques": 578,
+     "val_meilleure": -1.9385318211900944
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 153,
+     "n_epoques": 354,
+     "val_meilleure": -1.9036999830345096
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 176,
+     "n_epoques": 377,
+     "val_meilleure": -1.922144519391497
+    }
+   ],
+   "y_bar_m2": 9.01155228841831,
+   "sigma_y_m2": 6.322136563095486,
+   "duree_s": 4.429713487625122
+  },
+  "train_N50_g0": {
+   "jeu": "train_N50_g0",
+   "lambda_m0": 0.01778279410038923,
+   "sigma_m0": 1.5371761848158365,
+   "membres": [
+    {
+     "graine": 0,
+     "epoque_meilleure": 389,
+     "n_epoques": 590,
+     "val_meilleure": -2.6628189256957575
+    },
+    {
+     "graine": 1,
+     "epoque_meilleure": 227,
+     "n_epoques": 428,
+     "val_meilleure": -2.6165485184649246
+    },
+    {
+     "graine": 2,
+     "epoque_meilleure": 217,
+     "n_epoques": 418,
+     "val_meilleure": -2.6342515842180982
+    },
+    {
+     "graine": 3,
+     "epoque_meilleure": 197,
+     "n_epoques": 398,
+     "val_meilleure": -2.6922398627586164
+    },
+    {
+     "graine": 4,
+     "epoque_meilleure": 225,
+     "n_epoques": 426,
+     "val_meilleure": -2.613786940176172
+    }
+   ],
+   "y_bar_m2": 9.671100068252125,
+   "sigma_y_m2": 6.112860883497437,
+   "duree_s": 4.344228982925415
+  }
+ },
+ "duree_totale_s": 162.879252910614
+}
