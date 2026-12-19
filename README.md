@@ -16,7 +16,7 @@
 
 ![Figure 1 — Couverture à 95 % par coquille de distance, trois modèles](rapport/figures/figure1_couverture.png)
 
-**Figure 1 —** *Taux de couverture empirique de l'intervalle à 95 %, par coquille de distance au domaine d'apprentissage ($S_{0}$ interpolation → $S_{3}$ extrapolation lointaine), avec $N = 400$ points d'apprentissage. Barres : minimum–maximum sur 3 graines d'apprentissage. Bande grise : incertitude d'échantillonnage sur 200 points de test (± 0,030).*
+**Figure 1 —** Taux de couverture empirique de l'intervalle à 95 %, par coquille de distance au domaine d'apprentissage ($`S_{0}`$ interpolation → $`S_{3}`$ extrapolation lointaine), avec $`N = 400`$ points d'apprentissage. Barres : minimum–maximum sur 3 graines d'apprentissage. Bande grise : incertitude d'échantillonnage sur 200 points de test (± 0,030).
 
 ---
 
@@ -134,11 +134,11 @@ Les points physiquement inadmissibles ($m_{p} < 0$) sont **rejetés**, pas proje
 
 ![Figure 2 — Couverture en fonction de N, coquille S2](rapport/figures/figure2_taille.png)
 
-**Figure 2 — effet de taille.** *En $S_{2}$, plus on donne de données à M2, moins il est honnête : couverture de 0,707 à $N = 50$ à 0,538 à $N = 400$, pendant que sa RMSE baisse de 1,61 à 0,56 Hz.*
+**Figure 2 — effet de taille.** En $`S_{2}`$, plus on donne de données à M2, moins il est honnête : couverture de 0,707 à $`N = 50`$ à 0,538 à $`N = 400`$, pendant que sa RMSE baisse de 1,61 à 0,56 Hz.
 
 ![Figure 3 — Longueurs ARD apprises et réponse en fonction de kappa](rapport/figures/figure3_structure.png)
 
-**Figure 3 — structure retrouvée.** *Les longueurs ARD apprises classent $k_{\theta}$, $t$ et $E$ dans l'ordre que prévoit le groupement $\kappa$, sans qu'on le lui dise.*
+**Figure 3 — structure retrouvée.** Les longueurs ARD apprises classent $`k_{\theta}`$, $`t`$ et $`E`$ dans l'ordre que prévoit le groupement $`\kappa`$, sans qu'on le lui dise.
 
 - **Mécanisme.** M1 mesure « loin des données » avec une distance posée a priori, réglée par ses longueurs $\ell_{j}$ ; un réseau entraîné la mesure avec une géométrie implicite, apprise, et rien n'oblige ses membres à se contredire là où ils n'ont rien vu.
 
